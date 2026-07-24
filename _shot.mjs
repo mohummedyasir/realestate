@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const dir = '/tmp/claude-0/-home-user-lovable/3fd3bbc6-beb1-547d-90a2-9e044e9117f8/scratchpad';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+await p.goto('http://localhost:4173/', { waitUntil: 'networkidle' });
+await p.waitForTimeout(800);
+await p.screenshot({ path: dir + '/full.png', fullPage: true });
+await p.screenshot({ path: dir + '/hero.png' });
+await p.locator('#jobs button').first().click();
+await p.waitForTimeout(500);
+await p.screenshot({ path: dir + '/modal.png' });
+await b.close();
+console.log('OK screenshots written');
